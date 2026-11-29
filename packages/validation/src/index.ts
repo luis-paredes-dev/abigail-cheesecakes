@@ -7,3 +7,4 @@ export {
   type ProductSizeInput,
 } from "./product";
 export { createOrderSchema, orderItemSchema, type CreateOrder, type OrderItem } from "./order";
+export { loginSchema, type LoginInput } from "./auth";
