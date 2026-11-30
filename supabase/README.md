@@ -35,14 +35,15 @@ RLS is the security boundary: authorization is enforced by Postgres, not by appl
 
 **Table policies**
 
-| Table            | Visitor                              | Admin       |
-| ---------------- | ------------------------------------ | ----------- |
-| `products`       | Read active rows                     | Full access |
-| `product_sizes`  | Read active sizes of active products | Full access |
-| `delivery_zones` | Read active rows                     | Full access |
-| `customers`      | No access                            | Full access |
-| `orders`         | No access                            | Full access |
-| `order_items`    | No access                            | Full access |
+| Table            | Visitor                              | Admin                                                  |
+| ---------------- | ------------------------------------ | ------------------------------------------------------ |
+| `products`       | Read active rows                     | Full access                                            |
+| `product_sizes`  | Read active sizes of active products | Full access                                            |
+| `delivery_zones` | Read active rows                     | Full access                                            |
+| `customers`      | No access                            | Full access                                            |
+| `orders`         | No access                            | Full access                                            |
+| `order_items`    | No access                            | Full access                                            |
+| `shop_settings`  | Read                                 | Update only (the single row can't be added or removed) |
 
 **Placing orders**
 
@@ -51,6 +52,9 @@ Visitors have no direct write access to any table. Orders are created only throu
 - validates that every item is an active size of an active product, with a quantity of 1–20;
 - validates the delivery zone for delivery orders;
 - reads prices and delivery fees from the database, never from the client;
+- recognises returning customers by phone number (normalised, e.g. `07700 900123` → `+447700900123`) and reuses their row without changing it;
+- stores the name and email each order was placed under on the order itself;
+- applies the pickup discount from `shop_settings`, never more than the subtotal;
 - writes the customer, order and order items in a single transaction;
 - returns the order reference for the WhatsApp handoff.
 
@@ -62,6 +66,9 @@ It runs as `security definer` with an empty `search_path` to prevent search-path
 - Delivery orders must have a zone and an address; pickup orders cannot have a delivery fee.
 - `total_pence` must equal `subtotal_pence + delivery_fee_pence - discount_pence`.
 - Order items store a snapshot of the product name, size and price at the time of ordering.
+- One customer row per phone number (`customers_phone_key`).
+- `shop_settings` holds exactly one row (boolean primary key that must be `true`).
+- `products.allergens` uses the 14 UK allergens. `NULL` means "not filled in yet" and must never be shown as allergen-free; an empty list means "none of the 14".
 
 **Storage**
 

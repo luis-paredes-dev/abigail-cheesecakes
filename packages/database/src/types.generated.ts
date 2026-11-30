@@ -125,7 +125,9 @@ export type Database = {
       orders: {
         Row: {
           created_at: string
+          customer_email: string | null
           customer_id: string
+          customer_name: string
           delivery_address: string | null
           delivery_fee_pence: number
           delivery_zone_id: string | null
@@ -141,7 +143,9 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          customer_email?: string | null
           customer_id: string
+          customer_name: string
           delivery_address?: string | null
           delivery_fee_pence?: number
           delivery_zone_id?: string | null
@@ -157,7 +161,9 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          customer_email?: string | null
           customer_id?: string
+          customer_name?: string
           delivery_address?: string | null
           delivery_fee_pence?: number
           delivery_zone_id?: string | null
@@ -243,6 +249,8 @@ export type Database = {
       }
       products: {
         Row: {
+          allergen_note: string | null
+          allergens: Database["public"]["Enums"]["allergen"][] | null
           created_at: string
           description: string | null
           id: string
@@ -254,6 +262,8 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          allergen_note?: string | null
+          allergens?: Database["public"]["Enums"]["allergen"][] | null
           created_at?: string
           description?: string | null
           id?: string
@@ -265,6 +275,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          allergen_note?: string | null
+          allergens?: Database["public"]["Enums"]["allergen"][] | null
           created_at?: string
           description?: string | null
           id?: string
@@ -277,12 +289,43 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_settings: {
+        Row: {
+          contact_email: string | null
+          id: boolean
+          instagram_handle: string | null
+          pickup_discount_pence: number
+          tiktok_handle: string | null
+          updated_at: string
+          whatsapp_number: string | null
+        }
+        Insert: {
+          contact_email?: string | null
+          id?: boolean
+          instagram_handle?: string | null
+          pickup_discount_pence?: number
+          tiktok_handle?: string | null
+          updated_at?: string
+          whatsapp_number?: string | null
+        }
+        Update: {
+          contact_email?: string | null
+          id?: boolean
+          instagram_handle?: string | null
+          pickup_discount_pence?: number
+          tiktok_handle?: string | null
+          updated_at?: string
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       is_admin: { Args: never; Returns: boolean }
+      normalise_phone: { Args: { p_phone: string }; Returns: string }
       place_order: {
         Args: {
           p_delivery_address?: string
@@ -298,6 +341,21 @@ export type Database = {
       }
     }
     Enums: {
+      allergen:
+        | "celery"
+        | "cereals_containing_gluten"
+        | "crustaceans"
+        | "eggs"
+        | "fish"
+        | "lupin"
+        | "milk"
+        | "molluscs"
+        | "mustard"
+        | "peanuts"
+        | "sesame"
+        | "soybeans"
+        | "sulphites"
+        | "tree_nuts"
       fulfilment_method: "delivery" | "pickup"
       order_status: "pending" | "confirmed" | "completed" | "cancelled"
     }
@@ -427,6 +485,22 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      allergen: [
+        "celery",
+        "cereals_containing_gluten",
+        "crustaceans",
+        "eggs",
+        "fish",
+        "lupin",
+        "milk",
+        "molluscs",
+        "mustard",
+        "peanuts",
+        "sesame",
+        "soybeans",
+        "sulphites",
+        "tree_nuts",
+      ],
       fulfilment_method: ["delivery", "pickup"],
       order_status: ["pending", "confirmed", "completed", "cancelled"],
     },
