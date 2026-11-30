@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { getActiveDeliveryZones, getActiveProducts } from "@abigail/database";
+import { getActiveDeliveryZones, getActiveProducts, getShopSettings } from "@abigail/database";
 import { formatPrice } from "@abigail/shared";
 
 import { ContactSection } from "@/components/contact-section";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-// Products and delivery fees come from the database; refresh at most every 5 minutes.
+// Products, delivery fees and shop settings come from the database; refresh at most every 5 minutes.
 export const revalidate = 300;
 
 const STEPS = [
@@ -36,7 +36,11 @@ const STEPS = [
 
 export default async function HomePage() {
   const db = getDb();
-  const [products, zones] = await Promise.all([getActiveProducts(db), getActiveDeliveryZones(db)]);
+  const [products, zones, settings] = await Promise.all([
+    getActiveProducts(db),
+    getActiveDeliveryZones(db),
+    getShopSettings(db),
+  ]);
   const featured = products.slice(0, 3);
 
   return (
@@ -155,13 +159,17 @@ export default async function HomePage() {
                   Collect your order; Abigail sends the details on WhatsApp.
                 </p>
               </div>
-              <p className="font-semibold">Free</p>
+              <p className="font-semibold">
+                {settings.pickup_discount_pence > 0
+                  ? `Save ${formatPrice(settings.pickup_discount_pence)}`
+                  : "Free"}
+              </p>
             </li>
           </ul>
         </div>
       </section>
 
-      <ContactSection />
+      <ContactSection settings={settings} />
     </>
   );
 }

@@ -1,26 +1,7 @@
 /**
- * Contact channels shown on the home page.
- * Set a value to switch a channel on; leave it as null to show "Coming soon".
- * TODO (Block 3): move these into the shop settings table so Abigail can edit them herself.
+ * Contact details now live in the shop_settings table (edited in the admin panel).
+ * This file only keeps display helpers.
  */
-type ContactChannels = {
-  /** Without the @, e.g. "abigailscheesecakes". */
-  instagramHandle: string | null;
-  /** Without the @. */
-  tiktokHandle: string | null;
-  email: string | null;
-};
-
-export const CONTACT_CHANNELS: ContactChannels = {
-  instagramHandle: null,
-  tiktokHandle: null,
-  email: null,
-};
-
-/** The shop's WhatsApp number from settings (international format, digits only), or null. */
-export function getWhatsappNumber(): string | null {
-  return process.env.WHATSAPP_NUMBER || null;
-}
 
 /** "447498184294" → "+44 7498 184294". Other numbers are shown with a leading +. */
 export function formatWhatsappNumber(number: string): string {

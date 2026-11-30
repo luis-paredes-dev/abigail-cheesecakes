@@ -1,7 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import { Camera, Mail, MessageCircle, Music } from "lucide-react";
 
-import { CONTACT_CHANNELS, formatWhatsappNumber, getWhatsappNumber } from "@/lib/contact";
+import type { ShopSettings } from "@abigail/database";
+
+import { formatWhatsappNumber } from "@/lib/contact";
 
 type Channel = {
   name: string;
@@ -11,9 +13,12 @@ type Channel = {
   href: string | null;
 };
 
-function buildChannels(): Channel[] {
-  const whatsapp = getWhatsappNumber();
-  const { instagramHandle, tiktokHandle, email } = CONTACT_CHANNELS;
+// Each channel shows "Coming soon" until its value is set in the admin panel's shop settings.
+function buildChannels(settings: ShopSettings): Channel[] {
+  const whatsapp = settings.whatsapp_number;
+  const instagramHandle = settings.instagram_handle;
+  const tiktokHandle = settings.tiktok_handle;
+  const email = settings.contact_email;
 
   return [
     {
@@ -43,8 +48,8 @@ function buildChannels(): Channel[] {
   ];
 }
 
-export function ContactSection() {
-  const channels = buildChannels();
+export function ContactSection({ settings }: { settings: ShopSettings }) {
+  const channels = buildChannels(settings);
 
   return (
     <section

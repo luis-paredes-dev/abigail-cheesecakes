@@ -1,7 +1,7 @@
 import type { DatabaseClient } from "../client";
 
 const PRODUCT_WITH_SIZES =
-  "id, slug, name, description, image_path, sort_order, product_sizes ( id, label, diameter_mm, height_mm, weight_g, serves, price_pence, sort_order )";
+  "id, slug, name, description, image_path, sort_order, allergens, allergen_note, product_sizes ( id, label, diameter_mm, height_mm, weight_g, serves, price_pence, sort_order )";
 
 /** All active cheesecakes with their active sizes, in display order. */
 export async function getActiveProducts(db: DatabaseClient) {

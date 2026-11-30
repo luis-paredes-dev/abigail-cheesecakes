@@ -13,7 +13,7 @@ export type OrderMessageInput = {
   phone: string;
   lines: OrderMessageLine[];
   fulfilment:
-    | { method: "pickup" }
+    | { method: "pickup"; discountPence: number }
     | { method: "delivery"; zoneName: string; feePence: number; address: string };
   notes?: string;
 };
@@ -46,7 +46,11 @@ export function formatOrderMessage(input: OrderMessageInput): string {
       `Delivery address: ${input.fulfilment.address}`,
     );
   } else {
-    parts.push(`Total: ${formatPrice(subtotal)}`, "", "Pickup");
+    const discount = input.fulfilment.discountPence;
+    if (discount > 0) {
+      parts.push(`Pickup discount: −${formatPrice(discount)}`);
+    }
+    parts.push(`Total: ${formatPrice(subtotal - discount)}`, "", "Pickup");
   }
 
   if (input.notes) {

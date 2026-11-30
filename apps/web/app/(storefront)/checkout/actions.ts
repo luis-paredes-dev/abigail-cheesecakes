@@ -1,7 +1,18 @@
 "use server";
 
-import { createOrder, getActiveDeliveryZones, getActiveProducts } from "@abigail/database";
-import { formatOrderMessage, whatsappLink, type OrderMessageLine } from "@abigail/shared";
+import {
+  createOrder,
+  getActiveDeliveryZones,
+  getActiveProducts,
+  getShopSettings,
+  type ShopSettings,
+} from "@abigail/database";
+import {
+  applyPickupDiscount,
+  formatOrderMessage,
+  whatsappLink,
+  type OrderMessageLine,
+} from "@abigail/shared";
 import { createOrderSchema } from "@abigail/validation";
 
 import { getDb } from "@/lib/db";
@@ -78,19 +89,30 @@ export async function placeOrder(
     };
   }
 
-  const whatsappNumber = process.env.WHATSAPP_NUMBER;
-  if (!whatsappNumber) {
-    console.error("placeOrder: WHATSAPP_NUMBER is not set");
-    return {
-      status: "error",
-      message: "Online ordering is temporarily unavailable. Please try again later.",
-      fieldErrors: {},
-      values,
-    };
-  }
-
   const order = parsed.data;
   const db = getDb();
+  const unavailable: CheckoutState = {
+    status: "error",
+    message: "Online ordering is temporarily unavailable. Please try again later.",
+    fieldErrors: {},
+    values,
+  };
+
+  // The WhatsApp number and pickup discount come from the shop settings (admin panel).
+  // Checked before saving, so no order is stored that the customer can't send.
+  let settings: ShopSettings;
+  try {
+    settings = await getShopSettings(db);
+  } catch (error) {
+    console.error(error);
+    return unavailable;
+  }
+
+  const whatsappNumber = settings.whatsapp_number;
+  if (!whatsappNumber) {
+    console.error("placeOrder: shop_settings.whatsapp_number is not set");
+    return unavailable;
+  }
 
   // 2. Save the order. place_order reads the real prices from the database.
   let reference: string;
@@ -149,7 +171,13 @@ export async function placeOrder(
             feePence: zone?.fee_pence ?? 0,
             address: order.deliveryAddress,
           }
-        : { method: "pickup" },
+        : {
+            method: "pickup",
+            discountPence: applyPickupDiscount(
+              lines.reduce((sum, line) => sum + line.unitPricePence * line.quantity, 0),
+              settings.pickup_discount_pence,
+            ),
+          },
     notes: order.notes,
   });
 

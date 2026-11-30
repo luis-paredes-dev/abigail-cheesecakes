@@ -74,8 +74,8 @@ See [`supabase/README.md`](supabase/README.md) for the full schema and RLS polic
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://<your-project-ref>.supabase.co
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your-publishable-key>
-   WHATSAPP_NUMBER=<shop-whatsapp-number-digits-only>
    ```
+   Then set the shop's WhatsApp number in the `shop_settings` table (digits only, e.g. `447700900123`). Contact channels and the pickup discount live there too and are edited in the admin panel.
 4. Start the app at http://localhost:3000:
    ```bash
    pnpm dev
@@ -92,7 +92,7 @@ pnpm --filter web db:check  # smoke test: fetch products as an anonymous visitor
 
 ## Deployment
 
-The site deploys to Vercel from `main` (root directory `apps/web`). Besides the three variables above, Vercel needs:
+The site deploys to Vercel from `main` (root directory `apps/web`). Besides the two variables above, Vercel needs:
 
 - `CRON_SECRET` — random string; Vercel Cron sends it to `/api/keep-alive`, which rejects any other caller. The route runs one cheap query a day so the Supabase free plan doesn't pause the database.
 - `NEXT_PUBLIC_PREVIEW_MODE=true` — optional; shows the "preview site" banner. Remove it and redeploy to hide the banner.

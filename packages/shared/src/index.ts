@@ -22,6 +22,8 @@ export {
   type BasketItem,
 } from "./basket";
 
+export { applyPickupDiscount } from "./pricing";
+
 export {
   formatOrderMessage,
   whatsappLink,

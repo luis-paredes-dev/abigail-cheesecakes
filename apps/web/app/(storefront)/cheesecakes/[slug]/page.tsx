@@ -5,6 +5,7 @@ import { cache } from "react";
 
 import { getActiveProducts, getProductBySlug } from "@abigail/database";
 
+import { ProductAllergens } from "@/components/product-allergens";
 import { ProductImage } from "@/components/product-image";
 import { ProductSizes } from "@/components/product-sizes";
 import { getDb } from "@/lib/db";
@@ -87,6 +88,10 @@ export default async function ProductPage({ params }: Props) {
               productSlug={product.slug}
               sizes={product.product_sizes}
             />
+          </div>
+
+          <div className="mt-8">
+            <ProductAllergens allergens={product.allergens} note={product.allergen_note} />
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 
 import type { DeliveryZone } from "@abigail/database";
-import { formatPrice } from "@abigail/shared";
+import { applyPickupDiscount, formatPrice } from "@abigail/shared";
 
 import { placeOrder, type CheckoutState } from "@/app/(storefront)/checkout/actions";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -36,7 +36,13 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function CheckoutForm({ zones }: { zones: DeliveryZone[] }) {
+type Props = {
+  zones: DeliveryZone[];
+  /** The shop's pickup discount setting, in pence (0 = no discount). */
+  pickupDiscount: number;
+};
+
+export function CheckoutForm({ zones, pickupDiscount }: Props) {
   const isClient = useIsClient();
   const { basket, subtotalPence } = useBasket();
   const [state, formAction, isPending] = useActionState(submitOrder, INITIAL_STATE);
@@ -89,6 +95,7 @@ export function CheckoutForm({ zones }: { zones: DeliveryZone[] }) {
 
   const zone = zones.find((z) => z.id === zoneId);
   const deliveryFee = method === "delivery" ? (zone?.fee_pence ?? 0) : 0;
+  const discount = method === "pickup" ? applyPickupDiscount(subtotalPence, pickupDiscount) : 0;
   const items = JSON.stringify(
     basket.items.map((item) => ({ productSizeId: item.productSizeId, quantity: item.quantity })),
   );
@@ -176,6 +183,9 @@ export function CheckoutForm({ zones }: { zones: DeliveryZone[] }) {
                 onChange={() => setMethod("pickup")}
               />
               Pickup
+              {pickupDiscount > 0 && (
+                <span className="text-sm text-primary">(save {formatPrice(pickupDiscount)})</span>
+              )}
             </label>
           </div>
 
@@ -275,9 +285,15 @@ export function CheckoutForm({ zones }: { zones: DeliveryZone[] }) {
               {method === "delivery" ? formatPrice(deliveryFee) : "Free"}
             </dd>
           </div>
+          {discount > 0 && (
+            <div className="flex justify-between text-primary">
+              <dt>Pickup discount</dt>
+              <dd className="tabular-nums">−{formatPrice(discount)}</dd>
+            </div>
+          )}
           <div className="flex justify-between text-base font-semibold">
             <dt>Total</dt>
-            <dd className="tabular-nums">{formatPrice(subtotalPence + deliveryFee)}</dd>
+            <dd className="tabular-nums">{formatPrice(subtotalPence + deliveryFee - discount)}</dd>
           </div>
         </dl>
 
