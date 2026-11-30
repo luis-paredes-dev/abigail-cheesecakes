@@ -1,0 +1,34 @@
+import { CakeSlice } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { requireAdmin } from "@/lib/supabase/require-admin";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+};
+
+// Order numbers and shortcuts are added here later in Block 3.
+export default async function AdminDashboardPage() {
+  const { email } = await requireAdmin();
+
+  return (
+    <>
+      <h1 className="text-2xl font-semibold">Welcome back</h1>
+      <p className="mt-1 text-sm text-muted-foreground">Signed in as {email}</p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <Link
+          href="/admin/products"
+          className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary"
+        >
+          <CakeSlice aria-hidden="true" className="size-6 text-primary" />
+          <h2 className="mt-3 font-semibold group-hover:underline">Products</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Show, hide and reorder your cheesecakes.
+          </p>
+        </Link>
+      </div>
+    </>
+  );
+}

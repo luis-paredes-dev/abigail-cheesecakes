@@ -6,3 +6,10 @@ export { createOrder, type CreateOrderInput, type OrderItemInput } from "./queri
 export { getActiveDeliveryZones, type DeliveryZone } from "./queries/delivery-zones";
 export { getShopSettings, type ShopSettings } from "./queries/shop-settings";
 export { ALLERGEN_LABELS, ALLERGENS, type Allergen } from "./allergens";
+export {
+  deleteProduct,
+  getAllProducts,
+  reorderProducts,
+  setProductActive,
+  type AdminProductListItem,
+} from "./queries/admin-products";
