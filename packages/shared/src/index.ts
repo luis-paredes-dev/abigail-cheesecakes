@@ -6,8 +6,15 @@ export {
   formatLength,
   formatPrice,
   formatWeight,
+  lengthUnitToMm,
+  mmToLengthUnit,
+  parsePriceToPence,
+  penceToPriceText,
+  type LengthUnit,
   type UnitSystem,
 } from "./units";
+
+export { slugify } from "./slug";
 
 export {
   EMPTY_BASKET,

@@ -324,6 +324,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_save_product: {
+        Args: { p_product: Json; p_sizes: Json }
+        Returns: string
+      }
       is_admin: { Args: never; Returns: boolean }
       normalise_phone: { Args: { p_phone: string }; Returns: string }
       place_order: {

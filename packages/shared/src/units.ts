@@ -40,3 +40,30 @@ const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" 
 export function formatPrice(pence: number): string {
   return gbp.format(pence / 100);
 }
+
+/** "48", "48.5" or "£48.50" → 4850 pence. Returns null if it isn't a valid amount. */
+export function parsePriceToPence(text: string): number | null {
+  const cleaned = text.replace(/[£,\s]/g, "");
+  if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) {
+    return null;
+  }
+  return Math.round(Number(cleaned) * 100);
+}
+
+/** 4850 → "48.50", for editing a price in a text field. */
+export function penceToPriceText(pence: number): string {
+  return (pence / 100).toFixed(2);
+}
+
+/** Units for typing measurements in the admin panel. */
+export type LengthUnit = "cm" | "in";
+
+/** 152 mm → 15.2 (cm) or 6 (in, nearest ¼ inch). */
+export function mmToLengthUnit(mm: number, unit: LengthUnit): number {
+  return unit === "cm" ? Number((mm / 10).toFixed(1)) : roundTo(mm / MM_PER_INCH, 0.25);
+}
+
+/** 15.2 cm → 152 mm; 6 in → 152 mm (stored as whole millimetres). */
+export function lengthUnitToMm(value: number, unit: LengthUnit): number {
+  return Math.round(unit === "cm" ? value * 10 : value * MM_PER_INCH);
+}

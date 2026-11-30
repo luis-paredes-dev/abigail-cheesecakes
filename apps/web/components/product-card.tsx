@@ -25,6 +25,7 @@ export function ProductCard({ product, headingLevel = "h2", eager = false }: Pro
     >
       <ProductImage
         slug={product.slug}
+        imagePath={product.image_path}
         name={product.name}
         sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
         className="rounded-lg"

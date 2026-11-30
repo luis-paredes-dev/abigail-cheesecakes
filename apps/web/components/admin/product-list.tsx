@@ -20,6 +20,8 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { CakeSlice, GripVertical, Trash2, TriangleAlert } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { useOptimistic, useState, useTransition } from "react";
 
 import type { AdminProductListItem } from "@abigail/database";
@@ -44,6 +46,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useNotify } from "@/components/ui/toast";
 import type { ActionResult } from "@/lib/action-result";
+import { productImageUrl } from "@/lib/product-images";
 import { cn } from "@/lib/utils";
 
 type Product = AdminProductListItem;
@@ -144,7 +147,7 @@ export function ProductList({ products }: { products: Product[] }) {
   if (items.length === 0) {
     return (
       <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
-        No cheesecakes yet.
+        No cheesecakes yet. Press &quot;Add cheesecake&quot; to create the first one.
       </p>
     );
   }
@@ -246,25 +249,39 @@ function ProductRow({ product, onToggle, onDelete }: RowProps) {
         <GripVertical aria-hidden="true" className="size-5" />
       </button>
 
-      <div
+      {/* Tapping the photo or name opens the editor. */}
+      <Link
+        href={`/admin/products/${product.id}`}
         className={cn(
-          "flex size-12 shrink-0 items-center justify-center rounded-lg bg-secondary",
-          !product.is_active && "opacity-50",
+          "group flex min-w-0 flex-1 items-center gap-3 rounded-lg",
+          !product.is_active && "opacity-60",
         )}
       >
-        <CakeSlice aria-hidden="true" className="size-6 text-primary" />
-      </div>
+        <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary">
+          {product.image_path ? (
+            <Image
+              src={productImageUrl(product.image_path)}
+              alt=""
+              fill
+              sizes="48px"
+              className="object-cover"
+            />
+          ) : (
+            <CakeSlice aria-hidden="true" className="size-6 text-primary" />
+          )}
+        </div>
 
-      <div className={cn("min-w-0 flex-1", !product.is_active && "opacity-60")}>
-        <p className="truncate font-medium">{product.name}</p>
-        <p className="text-sm text-muted-foreground">{sizesSummary}</p>
-        {product.allergens === null && (
-          <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-destructive">
-            <TriangleAlert aria-hidden="true" className="size-3.5" />
-            Allergens not added
-          </p>
-        )}
-      </div>
+        <div className="min-w-0">
+          <p className="truncate font-medium group-hover:underline">{product.name}</p>
+          <p className="text-sm text-muted-foreground">{sizesSummary}</p>
+          {product.allergens === null && (
+            <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-destructive">
+              <TriangleAlert aria-hidden="true" className="size-3.5" />
+              Allergens not added
+            </p>
+          )}
+        </div>
+      </Link>
 
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="hidden w-14 text-right text-sm sm:inline">

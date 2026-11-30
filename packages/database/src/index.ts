@@ -8,8 +8,13 @@ export { getShopSettings, type ShopSettings } from "./queries/shop-settings";
 export { ALLERGEN_LABELS, ALLERGENS, type Allergen } from "./allergens";
 export {
   deleteProduct,
+  findFreeSlug,
   getAllProducts,
+  getProductForEdit,
   reorderProducts,
+  saveProduct,
   setProductActive,
   type AdminProductListItem,
+  type ProductForEdit,
+  type SaveProductInput,
 } from "./queries/admin-products";

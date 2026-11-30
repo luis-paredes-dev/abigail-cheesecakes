@@ -70,6 +70,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="mt-6 grid gap-10 md:grid-cols-2">
         <ProductImage
           slug={product.slug}
+          imagePath={product.image_path}
           name={product.name}
           sizes="(min-width: 768px) 480px, 90vw"
           className="rounded-xl"

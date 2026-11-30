@@ -4,13 +4,15 @@ import path from "node:path";
 import Image from "next/image";
 import { CakeSlice } from "lucide-react";
 
+import { productImageUrl } from "@/lib/product-images";
+
 /**
- * Local preview photos live in apps/web/public/images/products, named after the
- * product's slug: new-york-classic.jpg, basque-burnt.png, biscoff.webp, ...
- *
- * The folder is git-ignored, so these photos are never published. Anywhere the
- * folder is missing (e.g. the deployed site), a "Photo coming soon" placeholder shows.
- * Real photos will come from Supabase Storage via the admin panel (Block 3).
+ * Which photo a product shows, in order:
+ * 1. The photo uploaded in the admin panel (Supabase Storage, products.image_path).
+ * 2. A local preview photo in apps/web/public/images/products named after the slug
+ *    (new-york-classic.jpg, ...). That folder is git-ignored, so these only exist on
+ *    a developer's computer, never on the live site.
+ * 3. A "Photo coming soon" placeholder.
  *
  * Server-only: reads the file system, so only use it in Server Components.
  */
@@ -29,6 +31,8 @@ function findLocalImage(slug: string): string | null {
 
 type Props = {
   slug: string;
+  /** The uploaded photo's file name in Storage, if any. */
+  imagePath: string | null;
   name: string;
   /** Tells the browser how wide the image is shown, so it downloads the right size. */
   sizes: string;
@@ -37,8 +41,15 @@ type Props = {
   eager?: boolean;
 };
 
-export function ProductImage({ slug, name, sizes, className = "", eager = false }: Props) {
-  const src = findLocalImage(slug);
+export function ProductImage({
+  slug,
+  imagePath,
+  name,
+  sizes,
+  className = "",
+  eager = false,
+}: Props) {
+  const src = imagePath ? productImageUrl(imagePath) : findLocalImage(slug);
 
   return (
     <div className={`relative aspect-square w-full overflow-hidden bg-secondary ${className}`}>

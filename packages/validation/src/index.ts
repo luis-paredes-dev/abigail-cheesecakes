@@ -1,5 +1,6 @@
 export { customerSchema, type CustomerInput } from "./customer";
 export {
+  ALLERGEN_VALUES,
   productSchema,
   productSizeSchema,
   slugSchema,
