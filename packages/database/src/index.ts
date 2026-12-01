@@ -7,6 +7,12 @@ export { getActiveDeliveryZones, type DeliveryZone } from "./queries/delivery-zo
 export { getShopSettings, type ShopSettings } from "./queries/shop-settings";
 export { ALLERGEN_LABELS, ALLERGENS, type Allergen } from "./allergens";
 export {
+  getSettingsForAdmin,
+  saveSettings,
+  type AdminSettings,
+  type SaveSettingsInput,
+} from "./queries/admin-settings";
+export {
   countOrdersByStatus,
   getCustomerOrders,
   getOrderForAdmin,

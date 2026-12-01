@@ -16,6 +16,8 @@ export {
 
 export { slugify } from "./slug";
 
+export { toInternationalDigits } from "./phone";
+
 export {
   EMPTY_BASKET,
   MAX_ITEM_QUANTITY,

@@ -22,6 +22,7 @@ export type Database = {
           id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -49,6 +50,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -83,10 +85,11 @@ export type Database = {
           size_label: string
           unit_price_pence: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          line_total_pence?: number | null
+          line_total_pence?: never
           order_id: string
           product_name: string
           product_size_id?: string | null
@@ -97,7 +100,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          line_total_pence?: number | null
+          line_total_pence?: never
           order_id?: string
           product_name?: string
           product_size_id?: string | null
@@ -141,6 +144,7 @@ export type Database = {
           total_pence: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email?: string | null
@@ -209,6 +213,7 @@ export type Database = {
           updated_at: string
           weight_g: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           diameter_mm?: number | null
@@ -261,6 +266,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allergen_note?: string | null
           allergens?: Database["public"]["Enums"]["allergen"][] | null
@@ -299,6 +305,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           id?: boolean
@@ -328,7 +335,11 @@ export type Database = {
         Args: { p_product: Json; p_sizes: Json }
         Returns: string
       }
-      is_admin: { Args: never; Returns: boolean }
+      admin_save_settings: {
+        Args: { p_settings: Json; p_zones: Json }
+        Returns: undefined
+      }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       normalise_phone: { Args: { p_phone: string }; Returns: string }
       place_order: {
         Args: {

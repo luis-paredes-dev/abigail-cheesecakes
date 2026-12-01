@@ -1,16 +1,17 @@
 "use client";
 
-import { CakeSlice, LayoutDashboard, ReceiptText, type LucideIcon } from "lucide-react";
+import { CakeSlice, LayoutDashboard, ReceiptText, Settings, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
-/** 🔧 Admin sections. Delivery and settings are added here as they're built. */
+/** 🔧 Admin sections, in the order they appear. */
 const NAV_ITEMS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: ReceiptText },
   { href: "/admin/products", label: "Products", icon: CakeSlice },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export function AdminNav() {
