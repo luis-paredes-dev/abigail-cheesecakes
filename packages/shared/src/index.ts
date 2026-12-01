@@ -32,7 +32,9 @@ export {
 export { applyPickupDiscount } from "./pricing";
 
 export {
+  customerStatusMessage,
   formatOrderMessage,
+  type CustomerMessageStatus,
   whatsappLink,
   type OrderMessageInput,
   type OrderMessageLine,

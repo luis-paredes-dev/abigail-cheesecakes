@@ -7,6 +7,18 @@ export { getActiveDeliveryZones, type DeliveryZone } from "./queries/delivery-zo
 export { getShopSettings, type ShopSettings } from "./queries/shop-settings";
 export { ALLERGEN_LABELS, ALLERGENS, type Allergen } from "./allergens";
 export {
+  countOrdersByStatus,
+  getCustomerOrders,
+  getOrderForAdmin,
+  getOrders,
+  ORDER_STATUSES,
+  setOrderStatus,
+  type AdminOrderDetail,
+  type AdminOrderListItem,
+  type OrderListFilter,
+  type OrderStatus,
+} from "./queries/admin-orders";
+export {
   deleteProduct,
   findFreeSlug,
   getAllProducts,

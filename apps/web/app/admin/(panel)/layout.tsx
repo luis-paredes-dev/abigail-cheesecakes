@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { signOut } from "@/app/admin/actions";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { OrdersLiveUpdates } from "@/components/admin/orders-live-updates";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toast";
 import { requireAdmin } from "@/lib/supabase/require-admin";
@@ -20,6 +21,8 @@ export default async function AdminPanelLayout({
 
   return (
     <Toaster>
+      {/* New-order pop-ups on every admin page. */}
+      <OrdersLiveUpdates />
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 pt-3">
           <Link href="/admin" className="font-semibold">

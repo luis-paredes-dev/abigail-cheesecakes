@@ -9,4 +9,4 @@ export {
 } from "./product";
 export { createOrderSchema, orderItemSchema, type CreateOrder, type OrderItem } from "./order";
 export { loginSchema, type LoginInput } from "./auth";
-export { recordIdSchema, reorderSchema } from "./admin";
+export { ORDER_STATUS_VALUES, orderStatusSchema, recordIdSchema, reorderSchema } from "./admin";

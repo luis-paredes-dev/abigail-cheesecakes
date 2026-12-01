@@ -1,4 +1,4 @@
-import { CakeSlice } from "lucide-react";
+import { CakeSlice, ReceiptText } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -19,13 +19,23 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <Link
+          href="/admin/orders"
+          className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary"
+        >
+          <ReceiptText aria-hidden="true" className="size-6 text-primary" />
+          <h2 className="mt-3 font-semibold group-hover:underline">Orders</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            See new orders and confirm, complete or cancel them.
+          </p>
+        </Link>
+        <Link
           href="/admin/products"
           className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary"
         >
           <CakeSlice aria-hidden="true" className="size-6 text-primary" />
           <h2 className="mt-3 font-semibold group-hover:underline">Products</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Show, hide and reorder your cheesecakes.
+            Add cheesecakes and change prices, photos and allergens.
           </p>
         </Link>
       </div>

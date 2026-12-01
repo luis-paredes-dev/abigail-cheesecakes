@@ -64,3 +64,28 @@ export function formatOrderMessage(input: OrderMessageInput): string {
 export function whatsappLink(phoneNumber: string, message: string): string {
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
+
+/** Statuses an order can have (same values as the database). */
+export type CustomerMessageStatus = "pending" | "confirmed" | "completed" | "cancelled";
+
+/**
+ * 🔧 The ready-made WhatsApp message Abigail can send a customer about their order.
+ * Edit the wording freely; keep {first name} and the reference so customers know which order it is.
+ */
+export function customerStatusMessage(
+  customerName: string,
+  reference: string,
+  status: CustomerMessageStatus,
+): string {
+  const firstName = customerName.trim().split(/\s+/)[0] ?? customerName;
+  switch (status) {
+    case "pending":
+      return `Hi ${firstName}! Thanks for your order ${reference}. I'll confirm the details with you shortly.`;
+    case "confirmed":
+      return `Hi ${firstName}! Your order ${reference} is confirmed. Thank you!`;
+    case "completed":
+      return `Hi ${firstName}! Thank you for your order ${reference}. I hope you enjoy your cheesecake!`;
+    case "cancelled":
+      return `Hi ${firstName}, your order ${reference} has been cancelled. Please message me if you have any questions.`;
+  }
+}

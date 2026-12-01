@@ -49,6 +49,9 @@ function ToastList() {
           <Toast.Title className="text-sm font-semibold" />
           <Toast.Description className="text-sm text-muted-foreground" />
         </Toast.Content>
+        {toast.actionProps && (
+          <Toast.Action className="-my-1 shrink-0 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:bg-muted" />
+        )}
         <Toast.Close
           aria-label="Dismiss"
           className="-m-1 rounded-md p-1 text-muted-foreground hover:text-foreground"
@@ -60,13 +63,47 @@ function ToastList() {
   });
 }
 
-/** Show a confirmation: notify.success("Saved") or notify.error("Couldn't save", "Please try again."). */
+/** An optional button inside the pop-up, e.g. "Undo" or "View". */
+type ToastButton = { label: string; onClick: () => void };
+
+/**
+ * Show a confirmation: notify.success("Saved") or notify.error("Couldn't save", "Please try again.").
+ * Pass a button as the third argument, e.g. { label: "Undo", onClick: undo }.
+ */
 export function useNotify() {
   const manager = Toast.useToastManager();
+
+  function add(
+    type: "success" | "error",
+    title: string,
+    description?: string,
+    button?: ToastButton,
+  ) {
+    let id = "";
+    id = manager.add({
+      title,
+      description,
+      type,
+      ...(type === "error" ? { priority: "high" as const, timeout: 8000 } : {}),
+      // Pop-ups with a button stay a little longer, so there's time to press it.
+      ...(button && type === "success" ? { timeout: 6000 } : {}),
+      actionProps: button
+        ? {
+            children: button.label,
+            onClick: () => {
+              manager.close(id);
+              button.onClick();
+            },
+          }
+        : undefined,
+    });
+    return id;
+  }
+
   return {
-    success: (title: string, description?: string) =>
-      manager.add({ title, description, type: "success" }),
-    error: (title: string, description?: string) =>
-      manager.add({ title, description, type: "error", priority: "high", timeout: 8000 }),
+    success: (title: string, description?: string, button?: ToastButton) =>
+      add("success", title, description, button),
+    error: (title: string, description?: string, button?: ToastButton) =>
+      add("error", title, description, button),
   };
 }
