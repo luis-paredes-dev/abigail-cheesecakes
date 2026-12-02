@@ -60,11 +60,27 @@ function londonOffsetMs(date: Date): number {
   return asUtc - date.getTime();
 }
 
-/** Midnight at the start of today in London, as an ISO time. */
-export function startOfShopDay(now: Date = new Date()): string {
-  const [year = 1970, month = 1, day = 1] = dayKey.format(now).split("-").map(Number);
+/** Midnight in London on a given date, as an ISO time (handles summer time). */
+function londonMidnight(year: number, month: number, day: number): string {
   const utcMidnight = Date.UTC(year, month - 1, day);
   return new Date(utcMidnight - londonOffsetMs(new Date(utcMidnight))).toISOString();
+}
+
+/** Today's date in London as [year, month, day]. */
+function londonToday(now: Date): [number, number, number] {
+  const [year = 1970, month = 1, day = 1] = dayKey.format(now).split("-").map(Number);
+  return [year, month, day];
+}
+
+/** Midnight at the start of today in London, as an ISO time. */
+export function startOfShopDay(now: Date = new Date()): string {
+  return londonMidnight(...londonToday(now));
+}
+
+/** Midnight on the 1st of this month in London, as an ISO time. */
+export function startOfShopMonth(now: Date = new Date()): string {
+  const [year, month] = londonToday(now);
+  return londonMidnight(year, month, 1);
 }
 
 /** The moment exactly `days` days ago, as an ISO time. */

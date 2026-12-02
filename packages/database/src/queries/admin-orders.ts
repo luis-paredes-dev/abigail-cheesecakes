@@ -22,6 +22,8 @@ export type OrderListFilter = {
   statuses?: OrderStatus[];
   /** Only orders placed at or after this time (ISO string). */
   since?: string;
+  /** At most this many (default 200). */
+  limit?: number;
 };
 
 /** Orders for the admin list, newest first. */
@@ -30,7 +32,7 @@ export async function getOrders(db: DatabaseClient, filter: OrderListFilter = {}
     .from("orders")
     .select(ORDER_LIST)
     .order("created_at", { ascending: false })
-    .limit(LIST_LIMIT);
+    .limit(filter.limit ?? LIST_LIMIT);
 
   if (filter.statuses) {
     query = query.in("status", filter.statuses);
