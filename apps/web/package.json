@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:check": "tsx --env-file=.env.local scripts/check-db.ts",
+    "db:check-rls": "tsx --env-file=.env.local scripts/check-rls.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

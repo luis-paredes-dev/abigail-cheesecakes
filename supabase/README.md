@@ -73,3 +73,7 @@ It runs as `security definer` with an empty `search_path` to prevent search-path
 **Storage**
 
 The `product-images` bucket is public for reading by URL (needed by the storefront) but cannot be listed by visitors. Only admins can upload, replace or delete files. Uploads are limited to JPEG, PNG and WebP, up to 5 MB each.
+
+## Checking the security rules
+
+`pnpm --filter web db:check-rls` acts as an anonymous visitor (the public publishable key) and tries what only admins may do: reading customers and orders, seeing hidden products, changing prices, orders and settings, calling the admin database functions, uploading photos and signing up. Every line must say **BLOCKED**. It never changes real data: writes target ids that don't exist, write back the value already stored, or are undone immediately. Run it after any migration that touches RLS, grants or functions.
